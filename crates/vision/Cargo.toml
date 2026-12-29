@@ -1,0 +1,10 @@
+[package]
+name = "onebigscreen-vision"
+description = "Finds screens in a photo and maps them onto one shared wall"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
