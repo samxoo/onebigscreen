@@ -1,3 +1,31 @@
+[package]
+name = "onebigscreen"
+description = "Turn every phone, tablet and laptop in the room into one big screen"
+keywords = ["video-wall", "phones", "party", "display"]
+categories = ["multimedia::video", "command-line-utilities"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio", "ws", "json"] }
+futures-util = { version = "0.3.34", default-features = false }
+getrandom = "0.3.4"
+onebigscreen-room = { path = "crates/room", version = "0.1.0" }
+qrcode = { version = "0.15.0", default-features = false, features = ["std"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros", "net", "time", "sync", "fs", "io-util", "signal"] }
+tower-http = { version = "0.7.1", features = ["fs"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tokio-tungstenite = "0.30.0"
+tower = { version = "0.5.3", features = ["util"] }
+
 [workspace]
 resolver = "3"
 members = ["crates/*"]
