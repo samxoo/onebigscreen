@@ -1,0 +1,10 @@
+{
+  "name": "OneBigScreen",
+  "short_name": "OneBigScreen",
+  "description": "Turn every phone, tablet and laptop in the room into one big screen.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#ff7a14",
+  "theme_color": "#ff7a14",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -1,0 +1,632 @@
+/* The look comes from the clownfish: flat orange, white stripes, thick ink outlines. */
+
+@font-face {
+  font-family: Rubik;
+  src: url('/fonts/rubik-latin.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url('/fonts/rubik-latin-ext.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Rubik;
+  src: url('/fonts/rubik-cyrillic.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+:root {
+  --orange: #ff7a14;
+  --ink: #17121a;
+  --white: #fff;
+  --lagoon: #35cbe5;
+  --plank: #80532f;
+  --line: 4px;
+  --corner: 16px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--orange);
+  color: var(--ink);
+  font:
+    500 1.0625rem/1.4 Rubik,
+    sans-serif;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+h1,
+h2,
+p,
+ol,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  color: var(--white);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.14em var(--ink);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 4px solid var(--lagoon);
+  outline-offset: 3px;
+}
+
+.button {
+  min-height: 3.25rem;
+  padding: 0.5rem 1.25rem;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--white);
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:active {
+  transform: translateY(2px);
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.text-button {
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+
+/* Joining: this phone is one slice of the fish. */
+
+.join {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  justify-items: center;
+  align-items: center;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.join h1 {
+  max-width: 5em;
+  font-size: min(23vw, 13vh);
+  text-align: center;
+}
+
+.stripe {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: max(34vh, 13rem);
+}
+
+.stripe svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stripe path {
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 12px;
+  vector-effect: non-scaling-stroke;
+}
+
+.stripe .button {
+  position: relative;
+  min-width: min(70vw, 20rem);
+  min-height: 5.5rem;
+  border-radius: 28px;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+/* A screen: either its tags or its window onto the wall, from edge to edge. */
+
+.screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #e4e4e4;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.tags {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+@media (orientation: landscape) {
+  .hint {
+    writing-mode: vertical-rl;
+  }
+}
+
+.window {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  animation: appear 0.7s ease-out;
+}
+
+.screen:has(.window:not([hidden])) {
+  background: #000;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.badge {
+  position: absolute;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.4rem 0.9rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 0.9375rem;
+}
+
+/* The stage and what scenes put on it. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.on-wall {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--wall-width) * 1px);
+  height: 1000px;
+  transform: var(--to-screen);
+  transform-origin: 0 0;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.fill .on-wall {
+  object-fit: cover;
+}
+
+/* The player is `--player` pixels tall, see youtube.js, and then enlarged to the size of the wall. */
+.youtube iframe {
+  --across: calc(var(--wall-width) / (var(--player) * 16 / 9));
+  --down: calc(1000 / var(--player));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--player) * 16px / 9);
+  height: calc(var(--player) * 1px);
+  border: 0;
+  transform: translate(-50%, -50%) scale(min(var(--across), var(--down)));
+}
+
+.fill .youtube iframe {
+  transform: translate(-50%, -50%) scale(max(var(--across), var(--down)));
+}
+
+.note {
+  display: grid;
+  place-content: center;
+  color: var(--white);
+  font-size: 90px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.awake {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+/* The remote. */
+
+.remote {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.front {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding: 1.5rem 1.25rem;
+}
+
+.setup {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 34rem;
+}
+
+.setup h1 {
+  font-size: clamp(2.75rem, 13vw, 5rem);
+}
+
+.setup ol {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  counter-reset: step;
+}
+
+.setup li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: 0.9rem;
+  counter-increment: step;
+}
+
+.setup li::before {
+  content: counter(step);
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: var(--line) solid var(--ink);
+  border-radius: 12px;
+  background: var(--white);
+  font-weight: 900;
+}
+
+.setup li > * {
+  grid-column: 2;
+}
+
+.setup h2 {
+  padding-top: 0.5rem;
+}
+
+.ticket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--white);
+}
+
+.ticket img {
+  display: block;
+  width: 11.25rem;
+  height: auto;
+}
+
+.ticket a {
+  color: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.picture {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 78dvh * var(--aspect, 1.6));
+  aspect-ratio: var(--aspect, 1.6);
+  border: 6px solid var(--ink);
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.outlines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.outlines polygon {
+  fill: none;
+  stroke: rgb(255 255 255 / 75%);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 1.5rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  border-top: 8px solid var(--ink);
+  background: var(--white);
+}
+
+/* Until there is a picture, the photo button is what matters, so it stays in reach. */
+.remote:has(.setup:not([hidden])) .panel {
+  position: sticky;
+  bottom: 0;
+}
+
+.shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  list-style: none;
+}
+
+.shapes:empty {
+  display: none;
+}
+
+.shapes li {
+  width: calc(var(--w) * 2.5rem);
+  height: calc(var(--h) * 2.5rem);
+  border: 3px solid var(--ink);
+  border-radius: 5px;
+  background: var(--white);
+}
+
+.shapes .placed {
+  background: var(--orange);
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status.problem::before {
+  content: '';
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: #d9202f;
+}
+
+.scenes {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: var(--line) solid var(--ink);
+}
+
+.scenes form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.5rem;
+}
+
+.scenes form label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.scenes form input {
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 0 0.9rem;
+  border: var(--line) solid var(--ink);
+  border-radius: var(--corner);
+  background: var(--white);
+}
+
+.scenes form input::placeholder {
+  color: #6d6671;
+}
+
+.choices,
+.playback {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.playback {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.playback .button {
+  padding-inline: 0.5rem;
+}
+
+.toggles {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.toggles label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.5rem;
+}
+
+.toggles input {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--ink);
+}
+
+@media (min-width: 56rem) {
+  .remote {
+    flex-direction: row;
+  }
+
+  .front {
+    padding: 3rem;
+  }
+
+  .setup {
+    justify-self: center;
+  }
+
+  .remote:has(.setup) .panel {
+    position: static;
+    width: 25rem;
+    padding: 2rem;
+    border-top: 0;
+    border-left: 10px solid var(--ink);
+  }
+}
+
+/* The pretend table. */
+
+.table-page {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  height: 100dvh;
+}
+
+.table-page .front {
+  display: none;
+}
+
+.table-page .remote {
+  min-height: 0;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+.tabletop {
+  position: relative;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    var(--plank) 0 calc(20% - 3px),
+    #64401f calc(20% - 3px) 20%
+  );
+}
+
+.device {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  border-radius: 58px;
+  background: var(--ink);
+  box-shadow: 14px 22px 40px rgb(0 0 0 / 45%);
+}
+
+.device iframe {
+  position: absolute;
+  border: 0;
+  border-radius: 38px;
+}
+
+@media (max-width: 55.99rem) {
+  .table-page {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60dvh auto;
+    height: auto;
+  }
+
+  .table-page .remote {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
+}

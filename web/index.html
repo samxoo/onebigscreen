@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>OneBigScreen</title>
+    <meta
+      name="description"
+      content="Turn every phone, tablet and laptop in the room into one big screen."
+    />
+    <meta name="theme-color" content="#ff7a14" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/js/main.js"></script>
+
+    <!-- The pages. They live up here so that filling the body does not remove them. -->
+    <template id="join-page">
+      <main class="join">
+        <h1>One big screen</h1>
+        <div class="stripe">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M-5 14Q50 -6 105 10V88Q50 108 -5 90Z" />
+          </svg>
+          <button class="button primary" data-ref="join">Join</button>
+        </div>
+        <button class="text-button" data-ref="remote">I’ll take the photo</button>
+      </main>
+    </template>
+
+    <template id="screen-page">
+      <main class="screen">
+        <canvas class="tags" data-ref="tags"></canvas>
+        <p class="hint" data-ref="hint"></p>
+        <div class="window" data-ref="window" hidden></div>
+        <p class="badge" role="status" data-ref="badge" hidden></p>
+      </main>
+    </template>
+
+    <template id="remote-page">
+      <div class="remote">
+        <main class="front">
+          <div class="setup" data-ref="setup">
+            <h1>One big screen</h1>
+            <ol>
+              <li>
+                <h2>Open this link on every screen</h2>
+                <div class="ticket">
+                  <img data-ref="qr" alt="QR code with the link" width="180" height="180" />
+                  <a data-ref="link"></a>
+                  <button class="button" data-ref="send" hidden>Send the link</button>
+                </div>
+              </li>
+              <li>
+                <h2>Put them next to each other</h2>
+                <p>In any order and at any angle. The smaller the gaps, the better the picture.</p>
+              </li>
+              <li>
+                <h2>Take one photo of them all</h2>
+                <p data-ref="photoHelp">From above, with every screen in view and no glare.</p>
+              </li>
+            </ol>
+          </div>
+          <div class="picture" data-ref="picture" hidden>
+            <div class="window" data-ref="preview"></div>
+            <svg class="outlines" data-ref="outlines" aria-hidden="true"></svg>
+          </div>
+        </main>
+
+        <section class="panel" aria-label="Controls">
+          <ul class="shapes" data-ref="shapes" aria-label="Screens"></ul>
+          <p class="status" role="status" data-ref="status"></p>
+          <button class="button primary" data-ref="photo" disabled>Take the photo</button>
+          <input type="file" accept="image/*" capture="environment" data-ref="camera" hidden />
+          <button class="text-button" data-ref="become" hidden></button>
+          <div class="ticket" data-ref="realCamera" hidden>
+            <img data-ref="realCameraQr" alt="QR code for the phone" width="180" height="180" />
+            <p>Or use a real camera: scan this with a phone, then take a photo of this table.</p>
+          </div>
+
+          <div class="scenes" data-ref="scenes" hidden>
+            <div class="playback" data-ref="playback" hidden>
+              <button class="button" data-ref="back">Back 10 s</button>
+              <button class="button" data-ref="pause">Pause</button>
+              <button class="button" data-ref="forward">Forward 10 s</button>
+            </div>
+            <div class="toggles" data-ref="toggles" hidden>
+              <label data-ref="soundLabel"
+                ><input type="checkbox" data-ref="sound" /> Sound from this device</label
+              >
+              <label><input type="checkbox" data-ref="fill" /> Fill the whole wall</label>
+            </div>
+
+            <form data-ref="youtubeForm">
+              <label for="youtube-link">YouTube</label>
+              <input
+                id="youtube-link"
+                data-ref="youtube"
+                placeholder="Paste a link"
+                inputmode="url"
+                autocomplete="off"
+                enterkeyhint="go"
+                required
+              />
+              <button class="button">Play</button>
+            </form>
+
+            <form data-ref="textForm">
+              <label for="wall-text">Text</label>
+              <input
+                id="wall-text"
+                data-ref="text"
+                placeholder="Write something"
+                maxlength="500"
+                autocomplete="off"
+                enterkeyhint="send"
+                required
+              />
+              <button class="button">Show</button>
+            </form>
+
+            <div class="choices">
+              <button class="button" data-ref="media">Photo or video</button>
+              <input type="file" accept="image/*,video/*" data-ref="mediaFile" hidden />
+              <button class="button" data-ref="share">Share this screen</button>
+              <button class="button" data-ref="newYear">Count down to New Year</button>
+              <button class="button" data-ref="tenSeconds">Count down from 10</button>
+              <button class="button" data-ref="fish">Fish</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </template>
+  </head>
+  <body>
+    <noscript>OneBigScreen needs JavaScript to draw the picture.</noscript>
+  </body>
+</html>
