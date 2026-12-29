@@ -24,3 +24,14 @@ opt-level = 3
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[profile.wasm]
+inherits = "release"
+lto = "fat"
+panic = "abort"
+
+# A Worker has to be downloaded and started before it can answer, so size matters more there.
+[profile.wasm.package]
+onebigscreen-room-wasm.opt-level = "s"
+onebigscreen-room.opt-level = "s"
+serde_json.opt-level = "s"

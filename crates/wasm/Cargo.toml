@@ -1,0 +1,20 @@
+[package]
+name = "onebigscreen-wasm"
+description = "C ABI over onebigscreen-vision for the browser"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doc = false
+
+[dependencies]
+onebigscreen-vision = { path = "../vision" }
+qrcode = { version = "0.15.0", default-features = false, features = ["std"] }
+
+[lints]
+workspace = true

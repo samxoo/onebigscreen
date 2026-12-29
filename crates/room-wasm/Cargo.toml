@@ -1,0 +1,21 @@
+[package]
+name = "onebigscreen-room-wasm"
+description = "onebigscreen-room for Cloudflare Workers"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+test = false
+doc = false
+
+[dependencies]
+onebigscreen-room = { path = "../room" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[lints]
+workspace = true
