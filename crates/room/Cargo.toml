@@ -1,0 +1,15 @@
+[package]
+name = "onebigscreen-room"
+description = "The rules of a OneBigScreen room, without any networking"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+onebigscreen-vision = { path = "../vision", version = "0.1.0" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
