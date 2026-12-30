@@ -9,10 +9,16 @@
 </p>
 
 <p align="center">
+  Try it now: <a href="https://onebigscreen.samxoo.workers.dev/table"><b>with pretend phones</b></a> or <a href="https://onebigscreen.samxoo.workers.dev"><b>with your own</b></a>.
+</p>
+
+<p align="center">
   No app. No account. It works in the browser of any phone, tablet or laptop.
 </p>
 
 ## Get your own, free, in one click
+
+The links above are shared by everybody, so on a busy day they may be out for a while. Your own copy is only for you and your friends.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/samxoo/onebigscreen)
 
@@ -54,7 +60,7 @@ That's it. Fish will swim from phone to phone. Now pick something else to show.
 
 ## Try it alone
 
-Add `/table` to your link. You get a table with eight pretend phones on it, right in your browser. You can even point a real phone at it and take the photo.
+[Here is a table](https://onebigscreen.samxoo.workers.dev/table) with eight pretend phones on it, right in your browser. You can even point a real phone at it and take the photo. Your own copy has such a table too: add `/table` to your link.
 
 ## Run it on your own computer
 
