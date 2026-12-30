@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/film.mp4"><img src="docs/film.webp" width="880" alt="Friends put eight phones and tablets on a table and open a link. One photo later, a large fish swims across all of them, then a film plays on them, and then they count down to midnight."></a>
+  <a href="https://onebigscreen.samxoo.workers.dev/table"><picture><source type="image/avif" srcset="docs/film.avif"><img src="docs/film.webp" width="880" alt="Friends put eight phones and tablets on a table and open a link. One photo later, a large fish swims across all of them, then a film plays on them, and then they count down to midnight."></picture></a>
 </p>
 
 <p align="center">
