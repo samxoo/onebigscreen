@@ -56,7 +56,6 @@ cargo test --workspace          # the vision code on made-up photos, the rooms a
 npm test                        # the app's logic and the code for Cloudflare
 cargo build && npm run e2e      # all of it, in a real browser
 ./scripts/build-wasm.sh         # after changing one of the crates
-node scripts/make-film.js       # draws the film in the README
 ```
 
 For the Cloudflare version and for tidying up, `npm install` once, and then:
